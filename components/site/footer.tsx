@@ -108,21 +108,17 @@ export async function SiteFooter({ contact }: { contact: ContactSettings }) {
         <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-[13px] text-white/45 md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {SITE.legalName}. Seluruh hak dilindungi.
+            <a
+              href="https://ryuartistry.com"
+              target="_blank"
+              rel="noopener"
+              className="ml-2 text-[11px] text-white/25 transition-colors duration-300 hover:text-white/60"
+            >
+              by <span translate="no">ryuartistry</span>
+            </a>
           </p>
           <p>Bermitra dengan Dinas Tenaga Kerja Kota Bogor · UPTD Balai Latihan Kerja</p>
         </div>
-        <p className="mt-4 text-[12.5px] text-white/40">
-          Dirancang &amp; dikembangkan oleh{" "}
-          <a
-            href="https://ryuartistry.com"
-            target="_blank"
-            rel="noopener"
-            translate="no"
-            className="font-semibold text-white/70 underline-offset-4 transition-colors hover:text-flame-300 hover:underline"
-          >
-            Ryuartistry
-          </a>
-        </p>
       </div>
     </footer>
   );
