@@ -58,6 +58,10 @@ export const SECURITY_EVENT_TYPES = [
   "upload_rejected",
   "password_changed",
   "session_revoked",
+  "mcp_authorized",
+  "mcp_denied",
+  "mcp_revoked",
+  "mcp_token_rejected",
 ] as const;
 
 /** Security log: login activity, bot traps, and rejected requests. Kept for 90 days. */
@@ -78,6 +82,60 @@ export const securityEvents = pgTable(
     index("security_events_type_created_idx").on(t.type, t.createdAt),
     index("security_events_ip_created_idx").on(t.ip, t.createdAt),
     index("security_events_email_created_idx").on(t.email, t.createdAt),
+  ],
+);
+
+/* ───────────────────────── OAuth for the MCP server ───────────────────────── */
+
+/** OAuth clients: registered dynamically (DCR) or identified by a metadata URL (CIMD). */
+export const oauthClients = pgTable("oauth_clients", {
+  clientId: text("client_id").primaryKey(),
+  clientName: text("client_name").notNull().default(""),
+  clientUri: text("client_uri").notNull().default(""),
+  redirectUris: text("redirect_uris").array().notNull().default([]),
+  registrationType: text("registration_type", { enum: ["dcr", "cimd"] }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/** Single-use authorization codes (stored hashed) bound to a PKCE challenge. */
+export const oauthCodes = pgTable("oauth_codes", {
+  codeHash: text("code_hash").primaryKey(),
+  clientId: text("client_id").notNull(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  redirectUri: text("redirect_uri").notNull(),
+  codeChallenge: text("code_challenge").notNull(),
+  scope: text("scope").notNull(),
+  resource: text("resource").notNull().default(""),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+});
+
+/** An authorization grant: one access + refresh token pair per connected AI app. Tokens are stored hashed. */
+export const oauthGrants = pgTable(
+  "oauth_grants",
+  {
+    id: serial("id").primaryKey(),
+    clientId: text("client_id").notNull(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    scope: text("scope").notNull(),
+    resource: text("resource").notNull().default(""),
+    accessTokenHash: text("access_token_hash").notNull(),
+    accessExpiresAt: timestamp("access_expires_at", { withTimezone: true }).notNull(),
+    refreshTokenHash: text("refresh_token_hash").notNull(),
+    refreshExpiresAt: timestamp("refresh_expires_at", { withTimezone: true }).notNull(),
+    lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("oauth_grants_access_idx").on(t.accessTokenHash),
+    uniqueIndex("oauth_grants_refresh_idx").on(t.refreshTokenHash),
+    index("oauth_grants_user_idx").on(t.userId),
   ],
 );
 

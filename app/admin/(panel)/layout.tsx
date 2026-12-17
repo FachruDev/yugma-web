@@ -21,8 +21,8 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   return (
     <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[17rem_1fr]">
       <aside className="bg-brand-900 px-4 py-4 text-white lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:py-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 lg:block">
-          <Link href="/admin" className="flex items-center gap-3 px-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:flex-nowrap lg:items-stretch lg:justify-start">
+          <Link href="/admin" className="flex shrink-0 items-center gap-3 px-2">
             <span className="flex size-10 items-center justify-center rounded-xl bg-white p-1">
               <Image src="/brand/mark.png" alt="" width={32} height={34} />
             </span>
@@ -31,11 +31,11 @@ export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
               <span className="block text-[12px] text-white/50">Pengelola konten</span>
             </span>
           </Link>
-          <div className="lg:mt-8">
+          <div className="lg:-mr-2 lg:mt-6 lg:min-h-0 lg:flex-1 lg:overflow-y-auto lg:overscroll-contain lg:pr-2 lg:[scrollbar-width:thin]">
             <AdminNav unread={unread} isAdmin={user.role === "admin"} />
           </div>
         </div>
-        <div className="mt-auto hidden border-t border-white/10 pt-5 lg:block">
+        <div className="hidden shrink-0 border-t border-white/10 pt-4 lg:mt-4 lg:block">
           <Link href="/admin/akun" className="block rounded-xl px-3.5 py-2 hover:bg-white/10">
             <span className="block text-[14px] font-semibold">{user.name}</span>
             <span className="block truncate text-[12px] text-white/50">{user.email}</span>

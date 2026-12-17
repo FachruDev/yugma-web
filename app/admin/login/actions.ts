@@ -46,7 +46,7 @@ export async function login(_prev: ActionState, formData: FormData): Promise<Act
 
   await createSession(user.id, remember);
   await logSecurityEvent("login_success", { email, userId: user.id, detail: remember ? "ingat saya" : "" });
-  redirect(next.startsWith("/admin") ? next : "/admin");
+  redirect(next.startsWith("/admin") || next.startsWith("/oauth/authorize?") ? next : "/admin");
 }
 
 export async function logout() {

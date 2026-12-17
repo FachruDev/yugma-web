@@ -41,3 +41,14 @@ Konten publik di-cache dan otomatis diperbarui saat admin menyimpan perubahan (`
 - **Admin** dapat mengelola semua hal termasuk pengguna; **editor** dapat mengelola konten.
 - Gambar yang diunggah otomatis dikompres ke WebP (maks. 2000 px) dan disimpan di bucket publik.
 - Login dibatasi 5 percobaan gagal per 15 menit per email.
+
+## Integrasi AI (MCP)
+
+Server MCP tersedia di `https://<domain>/api/mcp` (Streamable HTTP) dengan OAuth 2.1:
+
+- Metadata: `/.well-known/oauth-protected-resource` dan `/.well-known/oauth-authorization-server`
+- Pendaftaran klien lewat Client ID Metadata Document (CIMD) atau Dynamic Client Registration (`/api/oauth/register`)
+- PKCE S256 wajib, token akses 1 jam, refresh token 30 hari (berotasi), bisa dicabut di **Admin → Integrasi AI**
+- Persetujuan dilakukan oleh pengguna admin/editor di `/oauth/authorize`; AI bertindak atas nama pengguna tersebut
+
+Panduan menghubungkan Claude, ChatGPT, Gemini CLI, dan klien lain ada di halaman **Admin → Integrasi AI**.

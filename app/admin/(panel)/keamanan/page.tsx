@@ -19,6 +19,10 @@ const EVENT: Record<string, { label: string; tone: "green" | "gray" | "amber" | 
   upload_rejected: { label: "Upload ditolak", tone: "amber" },
   password_changed: { label: "Ganti sandi", tone: "blue" },
   session_revoked: { label: "Sesi dicabut", tone: "blue" },
+  mcp_authorized: { label: "AI diizinkan", tone: "blue" },
+  mcp_denied: { label: "AI ditolak", tone: "gray" },
+  mcp_revoked: { label: "Akses AI dicabut", tone: "blue" },
+  mcp_token_rejected: { label: "Token AI ditolak", tone: "amber" },
 };
 
 function browserOf(ua: string) {
