@@ -111,6 +111,18 @@ export async function SiteFooter({ contact }: { contact: ContactSettings }) {
           </p>
           <p>Bermitra dengan Dinas Tenaga Kerja Kota Bogor · UPTD Balai Latihan Kerja</p>
         </div>
+        <p className="mt-4 text-[12.5px] text-white/40">
+          Dirancang &amp; dikembangkan oleh{" "}
+          <a
+            href="https://ryuartistry.com"
+            target="_blank"
+            rel="noopener"
+            translate="no"
+            className="font-semibold text-white/70 underline-offset-4 transition-colors hover:text-flame-300 hover:underline"
+          >
+            Ryuartistry
+          </a>
+        </p>
       </div>
     </footer>
   );
