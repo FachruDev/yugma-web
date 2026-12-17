@@ -1,26 +1,232 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Brand blue, sampled from the logo ring and open book (#0A4E82) */
+  --color-brand-50: #eef5fb;
+  --color-brand-100: #d7e7f4;
+  --color-brand-200: #afcfe8;
+  --color-brand-300: #7aaed6;
+  --color-brand-400: #3f84bb;
+  --color-brand-500: #1a669f;
+  --color-brand-600: #0a4e82;
+  --color-brand-700: #083f6a;
+  --color-brand-800: #073255;
+  --color-brand-900: #062641;
+  --color-brand-950: #04182b;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Leaf green, from the two leaves (#358035) */
+  --color-leaf-50: #f0f7ee;
+  --color-leaf-100: #dcedd7;
+  --color-leaf-200: #b9dbb1;
+  --color-leaf-300: #8bc27f;
+  --color-leaf-400: #5ea552;
+  --color-leaf-500: #42893a;
+  --color-leaf-600: #357035;
+  --color-leaf-700: #2b592b;
+  --color-leaf-800: #244725;
+  --color-leaf-900: #1d3a1f;
+
+  /* Flame gold, from the torch (#F2A71B) */
+  --color-flame-50: #fef8ea;
+  --color-flame-100: #fcecc6;
+  --color-flame-200: #f9d98a;
+  --color-flame-300: #f6c252;
+  --color-flame-400: #f2a71b;
+  --color-flame-500: #dc8b0c;
+  --color-flame-600: #b86a08;
+
+  --color-paper: #f7f6f1;
+  --color-paper-2: #efeee6;
+  --color-ink: #0c1a2b;
+  --color-muted: #5a6676;
+
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-rise: rise 1s var(--ease-out-expo) both;
+  --animate-marquee: marquee 40s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  dialog {
+    overscroll-behavior: contain;
+  }
+
+  select {
+    background-color: white;
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-flame-300);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flame-400);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* ───────────── Scroll reveal: pure CSS scroll-driven animation, no JS or hydration cost.
+   Browsers without support simply show the content. ───────────── */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(3rem) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] {
+      animation: reveal-up var(--ease-out-expo) both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--reveal-shift, 0%)) entry calc(55% + var(--reveal-shift, 0%));
+    }
+  }
+}
+
+/* Paper grain, fixed and non-interactive so it never repaints on scroll */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ───────────── Rich text (articles & job details) ───────────── */
+.prose-yugma {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: color-mix(in oklab, var(--color-ink) 86%, transparent);
+}
+.prose-yugma > * + * {
+  margin-top: 1.25em;
+}
+.prose-yugma h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-top: 2em;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+.prose-yugma h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 1.75em;
+  color: var(--color-ink);
+}
+.prose-yugma a {
+  color: var(--color-brand-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-yugma ul,
+.prose-yugma ol {
+  padding-left: 1.25em;
+}
+.prose-yugma ul {
+  list-style: disc;
+}
+.prose-yugma ol {
+  list-style: decimal;
+}
+.prose-yugma li + li {
+  margin-top: 0.4em;
+}
+.prose-yugma li::marker {
+  color: var(--color-leaf-500);
+}
+.prose-yugma blockquote {
+  border-left: 3px solid var(--color-flame-400);
+  padding-left: 1.25em;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-ink);
+}
+.prose-yugma img {
+  border-radius: 1.25rem;
+  width: 100%;
+  height: auto;
+}
+.prose-yugma strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/* Tiptap editor surface in the admin */
+.tiptap {
+  min-height: 18rem;
+  outline: none;
+}
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9aa3ae;
+  pointer-events: none;
+  height: 0;
+}
+
+.flag svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
