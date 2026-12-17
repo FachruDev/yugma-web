@@ -3,7 +3,7 @@ import { Flag } from "@/components/site/flag";
 import { PageHero } from "@/components/site/page-hero";
 import { ProgramBento } from "@/components/site/program-bento";
 import { ProcessSteps } from "@/components/site/process-steps";
-import { ButtonLink, Container, Eyebrow, SectionHeading, revealDelay } from "@/components/site/ui";
+import { ButtonLink, Container, SectionHeading, revealDelay } from "@/components/site/ui";
 import { getDestinations, getSiteSettings } from "@/lib/data/public";
 import { whatsappLink } from "@/lib/utils";
 
@@ -37,7 +37,6 @@ export default async function ProgramPage() {
   return (
     <>
       <PageHero
-        eyebrow="Program"
         crumbs={[{ href: "/program", label: "Program" }]}
         title={
           <>
@@ -57,7 +56,6 @@ export default async function ProgramPage() {
       <section className="bg-white/50 py-24 md:py-32">
         <Container>
           <SectionHeading
-            eyebrow="Pendidikan & pengkayaan skill"
             title={
               <>
                 Dua pola belajar, <span className="italic text-brand-600">satu tujuan</span>
@@ -66,8 +64,8 @@ export default async function ProgramPage() {
           />
           <div className="mt-14 grid gap-6 lg:grid-cols-2">
             <article className="rounded-[2rem] bg-white p-8 ring-1 ring-ink/[0.06] md:p-10" data-reveal>
-              <Eyebrow>01 · Pola sekolah (B2B)</Eyebrow>
-              <h3 className="mt-5 font-display text-[1.9rem] leading-tight tracking-[-0.02em] text-ink">
+              <p className="text-[14px] font-semibold text-brand-700">01 · Pola sekolah (B2B)</p>
+              <h3 className="mt-3 font-display text-[1.9rem] leading-tight tracking-[-0.02em] text-ink">
                 Bekerja sama dengan SMA/SMK se-Bogor Raya
               </h3>
               <ul className="mt-6 space-y-3 text-[15px] text-ink/80">
@@ -95,8 +93,8 @@ export default async function ProgramPage() {
               </p>
             </article>
             <article className="rounded-[2rem] bg-leaf-700 p-8 text-white md:p-10" data-reveal style={revealDelay(120)}>
-              <Eyebrow tone="light">02 · Pola instan (B2C)</Eyebrow>
-              <h3 className="mt-5 font-display text-[1.9rem] leading-tight tracking-[-0.02em]">
+              <p className="text-[14px] font-semibold text-flame-300">02 · Pola instan (B2C)</p>
+              <h3 className="mt-3 font-display text-[1.9rem] leading-tight tracking-[-0.02em]">
                 Pelatihan intensif kilat (bootcamp)
               </h3>
               <p className="mt-5 text-[15px] leading-relaxed text-white/75">
@@ -120,7 +118,6 @@ export default async function ProgramPage() {
       <section className="py-24 md:py-32">
         <Container>
           <SectionHeading
-            eyebrow="Skema kolaborasi P3MI"
             title={
               <>
                 Strategi operasional &amp; <span className="italic text-leaf-600">pola kemitraan</span>
@@ -154,7 +151,6 @@ export default async function ProgramPage() {
       <section className="bg-white/50 py-24 md:py-32">
         <Container>
           <SectionHeading
-            eyebrow="Negara tujuan & bidang pekerjaan"
             title="Di mana Anda bisa berkarier"
             description="Peluang kerja luar negeri masih terbuka untuk berbagai sektor dan posisi lainnya, disesuaikan dengan kompetensi, pengalaman, dan kualifikasi kandidat."
           />
@@ -185,7 +181,7 @@ export default async function ProgramPage() {
 
       <section className="py-24 md:py-32">
         <Container>
-          <SectionHeading eyebrow="Alur pendaftaran" title="Bagaimana memulainya?" />
+          <SectionHeading title="Bagaimana memulainya?" />
           <ProcessSteps className="mt-14" />
           <div className="mt-12 flex flex-wrap gap-3" data-reveal>
             <ButtonLink href="/lowongan">Lihat lowongan terbuka</ButtonLink>

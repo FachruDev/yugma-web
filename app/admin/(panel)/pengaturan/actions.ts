@@ -39,7 +39,6 @@ export async function saveSettings(_prev: ActionState, formData: FormData): Prom
     });
   } else if (section === "hero") {
     await put("hero", {
-      eyebrow: str(formData, "eyebrow"),
       title: str(formData, "title"),
       highlight: str(formData, "highlight"),
       description: str(formData, "description"),

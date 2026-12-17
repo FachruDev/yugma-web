@@ -20,7 +20,6 @@ export default function JobsPage(props: PageProps<"/lowongan">) {
   return (
     <>
       <PageHero
-        eyebrow="Lowongan & pelatihan"
         crumbs={[{ href: "/lowongan", label: "Lowongan" }]}
         title={
           <>

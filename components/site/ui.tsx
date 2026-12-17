@@ -7,26 +7,6 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cn("mx-auto w-full max-w-7xl px-5 md:px-8", className)}>{children}</div>;
 }
 
-export function Eyebrow({ children, tone = "brand", className }: { children: ReactNode; tone?: "brand" | "light" | "flame"; className?: string }) {
-  const tones = {
-    brand: "bg-brand-600/[0.07] text-brand-700 ring-brand-600/10",
-    light: "bg-white/10 text-white/85 ring-white/15",
-    flame: "bg-flame-400/15 text-flame-600 ring-flame-400/25",
-  };
-  return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.2em] ring-1",
-        tones[tone],
-        className,
-      )}
-    >
-      <span aria-hidden className="size-1.5 rounded-full bg-current opacity-70" />
-      {children}
-    </span>
-  );
-}
-
 type ButtonProps = {
   href: string;
   children: ReactNode;
@@ -116,14 +96,12 @@ export function Bezel({
 }
 
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   action,
   tone = "dark",
   className,
 }: {
-  eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   action?: ReactNode;
@@ -133,10 +111,9 @@ export function SectionHeading({
   return (
     <div className={cn("flex flex-col gap-6 md:flex-row md:items-end md:justify-between", className)} data-reveal>
       <div className="max-w-2xl">
-        {eyebrow ? <Eyebrow tone={tone === "light" ? "light" : "brand"}>{eyebrow}</Eyebrow> : null}
         <h2
           className={cn(
-            "mt-5 font-display text-[2.25rem] leading-[1.05] tracking-[-0.02em] md:text-[3.25rem]",
+            "font-display text-[2.25rem] leading-[1.05] tracking-[-0.02em] md:text-[3.25rem]",
             tone === "light" ? "text-white" : "text-ink",
           )}
         >

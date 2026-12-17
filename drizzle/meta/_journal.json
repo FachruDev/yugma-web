@@ -8,6 +8,27 @@
       "when": 1797473585410,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797476526369,
+      "tag": "0001_analytics_security",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797476531574,
+      "tag": "0002_drop_login_attempts",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797476601470,
+      "tag": "0003_message_ip",
+      "breakpoints": true
     }
   ]
 }

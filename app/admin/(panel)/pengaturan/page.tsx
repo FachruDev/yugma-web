@@ -39,9 +39,6 @@ export default async function SettingsPage() {
         <Card title="Hero beranda">
           <ActionForm action={saveSettings} className="grid gap-4 sm:grid-cols-2">
             <input type="hidden" name="section" value="hero" />
-            <Field label="Label kecil (eyebrow)" htmlFor="h-eyebrow" className="sm:col-span-2">
-              <input id="h-eyebrow" name="eyebrow" defaultValue={s.hero.eyebrow} className={inputCls} />
-            </Field>
             <Field label="Judul" htmlFor="h-title">
               <input id="h-title" name="title" defaultValue={s.hero.title} className={inputCls} />
             </Field>

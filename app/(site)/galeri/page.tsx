@@ -16,7 +16,6 @@ export default async function GalleryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Galeri"
         crumbs={[{ href: "/galeri", label: "Galeri" }]}
         title={
           <>

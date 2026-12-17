@@ -8,21 +8,29 @@ import { db } from "@/lib/db";
 import { sessions, users } from "@/lib/db/schema";
 
 export const SESSION_COOKIE = "yugma_session";
-const SESSION_DAYS = 7;
+/** "Ingat saya": stay signed in for 30 days. Otherwise the cookie ends with the browser and the session after 12 hours. */
+const REMEMBER_MS = 30 * 24 * 60 * 60 * 1000;
+const SHORT_MS = 12 * 60 * 60 * 1000;
 
 const hashToken = (token: string) => createHash("sha256").update(token).digest("hex");
 
-export async function createSession(userId: number) {
+export async function createSession(userId: number, remember = false) {
   const token = randomBytes(32).toString("base64url");
-  const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
+  const expiresAt = new Date(Date.now() + (remember ? REMEMBER_MS : SHORT_MS));
   await db.insert(sessions).values({ id: hashToken(token), userId, expiresAt });
   (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
-    expires: expiresAt,
+    ...(remember ? { expires: expiresAt } : {}),
   });
+}
+
+/** Hash of the current request's session token, to mark "this device" in the sessions list. */
+export async function currentSessionId() {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return token ? hashToken(token) : null;
 }
 
 export async function destroySession() {

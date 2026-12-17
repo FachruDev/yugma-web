@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef } from "react";
 import { CheckCircle } from "@phosphor-icons/react/dist/csr/CheckCircle";
 import { PaperPlaneTilt } from "@phosphor-icons/react/dist/csr/PaperPlaneTilt";
 import { submitContact, type ContactState } from "@/app/(site)/kontak/actions";
+import { BotTrap } from "@/components/bot-trap";
 import { cn } from "@/lib/utils";
 
 const input =
@@ -64,12 +65,7 @@ export function ContactForm() {
       <Field label="Pesan" id="body" error={err("body")}>
         <textarea id="body" name="body" rows={5} required className={cn(input, "resize-y")} placeholder="Tuliskan pertanyaan atau kebutuhan Anda…" aria-invalid={!!err("body")} />
       </Field>
-      <div aria-hidden className="absolute -left-[9999px] h-0 overflow-hidden">
-        <label>
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-      </div>
+      <BotTrap />
       {state && !state.ok ? (
         <p className="text-sm font-medium text-red-700" role="alert" aria-live="polite">
           {state.message}

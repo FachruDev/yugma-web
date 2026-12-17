@@ -1,6 +1,7 @@
 import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { SiteFooter } from "@/components/site/footer";
 import { SiteHeader } from "@/components/site/header";
+import { PageViewTracker } from "@/components/site/page-view-tracker";
 import { getSiteSettings } from "@/lib/data/public";
 import { whatsappLink } from "@/lib/utils";
 
@@ -22,6 +23,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         {children}
       </main>
       <SiteFooter contact={settings.contact} />
+      <PageViewTracker />
     </div>
   );
 }

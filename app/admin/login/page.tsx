@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ActionForm, SubmitButton } from "@/components/admin/action-form";
+import { BotTrap } from "@/components/bot-trap";
 import { Field, inputCls } from "@/components/admin/ui";
 import { getCurrentUser } from "@/lib/auth/session";
 import { login } from "./actions";
@@ -36,7 +37,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
         <div className="w-full max-w-sm">
           <h1 className="font-display text-[2.2rem] leading-tight tracking-[-0.02em] text-ink">Masuk</h1>
           <p className="mt-2 text-[14.5px] text-muted">Gunakan akun admin yang terdaftar.</p>
-          <ActionForm action={login} className="mt-8 space-y-5">
+          <ActionForm action={login} className="relative mt-8 space-y-5">
+            <BotTrap />
             <input type="hidden" name="next" value={typeof next === "string" ? next : ""} />
             <Field label="Email" htmlFor="email">
               <input id="email" name="email" type="email" autoComplete="username" spellCheck={false} required className={inputCls} />
@@ -44,6 +46,12 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
             <Field label="Kata sandi" htmlFor="password">
               <input id="password" name="password" type="password" autoComplete="current-password" required className={inputCls} />
             </Field>
+            <label className="flex cursor-pointer items-center gap-3 text-[14px] text-ink/80">
+              <input type="checkbox" name="remember" className="size-4 accent-brand-700" />
+              <span>
+                Ingat saya <span className="text-muted">(tetap masuk selama 30 hari)</span>
+              </span>
+            </label>
             <SubmitButton pendingText="Memeriksa…" className="w-full py-3">
               Masuk
             </SubmitButton>

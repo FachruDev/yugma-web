@@ -21,7 +21,6 @@ export default function NewsPage(props: PageProps<"/berita">) {
   return (
     <>
       <PageHero
-        eyebrow="Berita & kegiatan"
         crumbs={[{ href: "/berita", label: "Berita" }]}
         title={
           <>

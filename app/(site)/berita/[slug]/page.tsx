@@ -9,7 +9,7 @@ import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import { XLogo } from "@phosphor-icons/react/dist/ssr/XLogo";
 import { PostCard } from "@/components/site/cards";
 import { ArticleSkeleton } from "@/components/site/skeletons";
-import { Container, Eyebrow } from "@/components/site/ui";
+import { Container } from "@/components/site/ui";
 import { getPostBySlug, getRelatedPosts, getSitemapEntries } from "@/lib/data/public";
 import { POST_CATEGORY_LABEL, SITE } from "@/lib/site";
 import { formatDate, isoDate, readingMinutes } from "@/lib/utils";
@@ -75,10 +75,8 @@ async function Article({ params }: Pick<PageProps<"/berita/[slug]">, "params">) 
             <ArrowLeft size={15} weight="bold" aria-hidden />
             Semua berita
           </Link>
-          <div className="mt-10">
-            <Eyebrow>{POST_CATEGORY_LABEL[post.category]}</Eyebrow>
-          </div>
-          <h1 className="mt-6 font-display text-[2.4rem] leading-[1.06] tracking-[-0.02em] text-ink md:text-[3.6rem]">{post.title}</h1>
+          <p className="mt-10 text-[14px] font-semibold text-brand-700">{POST_CATEGORY_LABEL[post.category]}</p>
+          <h1 className="mt-3 font-display text-[2.4rem] leading-[1.06] tracking-[-0.02em] text-ink md:text-[3.6rem]">{post.title}</h1>
           <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-muted">
             <time dateTime={isoDate(post.publishedAt)}>{formatDate(post.publishedAt)}</time>
             <span aria-hidden>·</span>

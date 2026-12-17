@@ -28,7 +28,6 @@ export default async function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Hubungi kami"
         crumbs={[{ href: "/kontak", label: "Kontak" }]}
         title={
           <>

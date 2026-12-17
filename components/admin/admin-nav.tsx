@@ -14,13 +14,14 @@ const NAV = [
   { href: "/admin/mitra", label: "Mitra" },
   { href: "/admin/negara", label: "Negara Tujuan" },
   { href: "/admin/pesan", label: "Pesan Masuk", badgeKey: "messages" as const },
+  { href: "/admin/analitik", label: "Analitik" },
   { href: "/admin/pengaturan", label: "Pengaturan Situs" },
 ];
 
 export function AdminNav({ unread, isAdmin }: { unread: number; isAdmin: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const items = isAdmin ? [...NAV, { href: "/admin/pengguna", label: "Pengguna" }] : NAV;
+  const items = isAdmin ? [...NAV, { href: "/admin/keamanan", label: "Keamanan" }, { href: "/admin/pengguna", label: "Pengguna" }] : NAV;
   const active = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
 
   return (

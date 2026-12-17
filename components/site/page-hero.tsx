@@ -1,16 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight";
-import { Container, Eyebrow } from "@/components/site/ui";
+import { Container } from "@/components/site/ui";
 
 export function PageHero({
-  eyebrow,
   title,
   description,
   crumbs = [],
   children,
 }: {
-  eyebrow: string;
   title: ReactNode;
   description?: ReactNode;
   crumbs?: { href: string; label: string }[];
@@ -40,10 +38,7 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        <div className="mt-8 animate-rise [animation-delay:60ms]">
-          <Eyebrow>{eyebrow}</Eyebrow>
-        </div>
-        <h1 className="mt-6 max-w-4xl animate-rise font-display text-[2.75rem] leading-[1] tracking-[-0.03em] text-ink [animation-delay:120ms] md:text-[4.5rem]">
+        <h1 className="mt-8 max-w-4xl animate-rise font-display text-[2.75rem] leading-[1] tracking-[-0.03em] text-ink [animation-delay:120ms] md:text-[4.5rem]">
           {title}
         </h1>
         {description ? (

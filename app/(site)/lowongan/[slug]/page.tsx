@@ -15,7 +15,7 @@ import { WhatsappLogo } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import { JobCard } from "@/components/site/cards";
 import { Flag } from "@/components/site/flag";
 import { ArticleSkeleton } from "@/components/site/skeletons";
-import { ButtonLink, Container, Eyebrow } from "@/components/site/ui";
+import { ButtonLink, Container } from "@/components/site/ui";
 import { getJobBySlug, getOtherJobs, getSiteSettings, getSitemapEntries } from "@/lib/data/public";
 import { JOB_TYPE_LABEL, SITE } from "@/lib/site";
 import { formatDate, whatsappLink } from "@/lib/utils";
@@ -98,7 +98,7 @@ async function JobDetail({ params }: Pick<PageProps<"/lowongan/[slug]">, "params
           <div className="mt-10 grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
-                <Eyebrow>{JOB_TYPE_LABEL[job.type]}</Eyebrow>
+                <span className="text-[14px] font-semibold text-brand-700">{JOB_TYPE_LABEL[job.type]}</span>
                 {closed ? (
                   <span className="rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-white">Pendaftaran ditutup</span>
                 ) : (

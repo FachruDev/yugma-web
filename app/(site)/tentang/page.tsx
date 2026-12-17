@@ -5,7 +5,7 @@ import { BookOpenText } from "@phosphor-icons/react/dist/ssr/BookOpenText";
 import { Handshake } from "@phosphor-icons/react/dist/ssr/Handshake";
 import { GraduationCap } from "@phosphor-icons/react/dist/ssr/GraduationCap";
 import { PageHero } from "@/components/site/page-hero";
-import { Bezel, ButtonLink, Container, Eyebrow, SectionHeading, revealDelay } from "@/components/site/ui";
+import { Bezel, ButtonLink, Container, SectionHeading, revealDelay } from "@/components/site/ui";
 import { getPartners, getSiteSettings, getTeam } from "@/lib/data/public";
 import type { TeamMember } from "@/lib/db/schema";
 import { PARTNER_TYPE_LABEL, SITE } from "@/lib/site";
@@ -63,7 +63,6 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Tentang kami"
         crumbs={[{ href: "/tentang", label: "Tentang" }]}
         title={
           <>
@@ -118,7 +117,6 @@ export default async function AboutPage() {
       <section className="bg-white/50 py-24 md:py-32">
         <Container>
           <SectionHeading
-            eyebrow="Ekosistem kemitraan"
             title={
               <>
                 Empat pilar yang <span className="italic text-brand-600">saling terhubung</span>
@@ -148,16 +146,16 @@ export default async function AboutPage() {
           />
           <Container className="relative grid gap-16 lg:grid-cols-12">
             <div className="lg:col-span-5" data-reveal>
-              <Eyebrow tone="light">Visi</Eyebrow>
-              <p className="mt-6 font-display text-[1.7rem] leading-[1.3] tracking-[-0.01em] md:text-[2.15rem]">
+              <h2 className="font-display text-2xl italic text-flame-300">Visi</h2>
+              <p className="mt-5 font-display text-[1.7rem] leading-[1.3] tracking-[-0.01em] md:text-[2.15rem]">
                 Menjadi pusat ekosistem migrasi dan pendidikan global yang terintegrasi, inovatif, dan terpercaya di Asia
                 Tenggara, serta memberdayakan SDM Indonesia agar menjadi tenaga kerja yang{" "}
                 <span className="italic text-flame-300">kompeten, sejahtera, dan dihargai</span> di tingkat global.
               </p>
             </div>
             <div className="lg:col-span-7" data-reveal style={revealDelay(120)}>
-              <Eyebrow tone="light">Misi</Eyebrow>
-              <ol className="mt-6 divide-y divide-white/10">
+              <h2 className="font-display text-2xl italic text-flame-300">Misi</h2>
+              <ol className="mt-3 divide-y divide-white/10">
                 {MISSIONS.map((m, i) => (
                   <li key={m} className="flex gap-5 py-5">
                     <span className="font-display text-2xl italic leading-none text-flame-300">{String(i + 1).padStart(2, "0")}</span>
@@ -174,7 +172,7 @@ export default async function AboutPage() {
       {founders.length ? (
         <section className="pb-24 md:pb-32">
           <Container>
-            <SectionHeading eyebrow="Meet our founder" title="Pendiri & pimpinan" />
+            <SectionHeading title="Pendiri & pimpinan" />
             <div className="mt-14 grid gap-8 md:grid-cols-2">
               {founders.map((m, i) => (
                 <article key={m.id} className="group" data-reveal style={revealDelay(i * 120)}>
@@ -207,7 +205,7 @@ export default async function AboutPage() {
       {staff.length ? (
         <section className="pb-24 md:pb-32">
           <Container>
-            <SectionHeading eyebrow="Our team" title="Tim yang mendampingi Anda" />
+            <SectionHeading title="Tim yang mendampingi Anda" />
             <ul className="mt-14 grid grid-cols-2 gap-5 lg:grid-cols-4">
               {staff.map((m, i) => (
                 <TeamCard key={m.id} member={m} delay={i * 80} />
@@ -222,7 +220,6 @@ export default async function AboutPage() {
         <section className="bg-white/50 py-24 md:py-32">
           <Container>
             <SectionHeading
-              eyebrow="Our facilitator"
               title={
                 <>
                   Dibimbing praktisi <span className="italic text-brand-600">berpengalaman</span>
@@ -271,7 +268,6 @@ export default async function AboutPage() {
         <section className="py-24 md:py-32">
           <Container>
             <SectionHeading
-              eyebrow="Official partner"
               title={
                 <>
                   Kemitraan kuat untuk tenaga kerja global <span className="italic text-leaf-600">yang lebih baik</span>

@@ -13,7 +13,7 @@ import { Flag } from "@/components/site/flag";
 import { PartnerMarquee } from "@/components/site/partner-marquee";
 import { ProgramBento } from "@/components/site/program-bento";
 import { ProcessSteps } from "@/components/site/process-steps";
-import { Bezel, ButtonLink, Container, Eyebrow, NewBadge, SectionHeading, revealDelay } from "@/components/site/ui";
+import { Bezel, ButtonLink, Container, NewBadge, SectionHeading, revealDelay } from "@/components/site/ui";
 import {
   getActiveJobs,
   getDestinations,
@@ -62,10 +62,7 @@ export default async function HomePage() {
         />
         <Container className="relative grid items-center gap-16 pb-24 lg:grid-cols-12 lg:gap-10 lg:pb-32">
           <div className="lg:col-span-6">
-            <div className="animate-rise">
-              <Eyebrow>{hero.eyebrow}</Eyebrow>
-            </div>
-            <h1 className="mt-7 animate-rise font-display text-[3rem] leading-[0.98] tracking-[-0.03em] text-ink [animation-delay:80ms] sm:text-[4rem] lg:text-[5.1rem]">
+            <h1 className="animate-rise font-display text-[3rem] leading-[0.98] tracking-[-0.03em] text-ink [animation-delay:80ms] sm:text-[4rem] lg:text-[5.1rem]">
               {hero.title}{" "}
               <span className="relative whitespace-nowrap italic text-brand-600">
                 {hero.highlight}
@@ -178,7 +175,6 @@ export default async function HomePage() {
       <section aria-labelledby="terbaru" className="py-24 md:py-32">
         <Container>
           <SectionHeading
-            eyebrow="Informasi terbaru"
             title={
               <span id="terbaru">
                 Kabar, pengumuman &amp; <span className="italic text-leaf-600">lowongan</span> terkini
@@ -303,7 +299,6 @@ export default async function HomePage() {
       <section aria-labelledby="lowongan" className="py-24 md:py-36">
         <Container>
           <SectionHeading
-            eyebrow="Peluang kerja & pelatihan"
             title={
               <span id="lowongan">
                 Sedang dibuka <span className="italic text-brand-600">sekarang</span>
@@ -326,7 +321,6 @@ export default async function HomePage() {
       <section aria-labelledby="program" className="bg-white/50 py-24 md:py-36">
         <Container>
           <SectionHeading
-            eyebrow="Program unggulan"
             title={
               <span id="program">
                 Dari ruang kelas <span className="italic text-leaf-600">hingga penempatan</span>
@@ -345,7 +339,6 @@ export default async function HomePage() {
           <div className="lg:col-span-4">
             <div className="lg:sticky lg:top-32">
               <SectionHeading
-                eyebrow="Negara tujuan"
                 title={
                   <span id="negara">
                     Peluang di <span className="italic text-brand-600">{destinations.length} negara</span>
@@ -403,8 +396,7 @@ export default async function HomePage() {
                 </Bezel>
               </div>
               <div className="lg:col-span-7" data-reveal style={revealDelay(120)}>
-                <Eyebrow>Visi yayasan</Eyebrow>
-                <blockquote id="pendiri" className="mt-6 font-display text-[1.75rem] leading-[1.25] tracking-[-0.01em] text-ink md:text-[2.35rem]">
+                <blockquote id="pendiri" className="font-display text-[1.75rem] leading-[1.25] tracking-[-0.01em] text-ink md:text-[2.35rem]">
                   “Menjadi pusat ekosistem migrasi dan pendidikan global yang terintegrasi, inovatif, dan terpercaya di Asia
                   Tenggara, serta memberdayakan SDM Indonesia agar{" "}
                   <span className="italic text-brand-600">kompeten, sejahtera, dan dihargai</span> di tingkat global.”
@@ -435,7 +427,6 @@ export default async function HomePage() {
       <section aria-labelledby="alur" className="py-24 md:py-36">
         <Container>
           <SectionHeading
-            eyebrow="Alur pendaftaran"
             title={
               <span id="alur">
                 Langkah jelas, <span className="italic text-leaf-600">tanpa perantara</span>
@@ -452,7 +443,6 @@ export default async function HomePage() {
         <section aria-labelledby="berita" className="pb-24 md:pb-36">
           <Container>
             <SectionHeading
-              eyebrow="Berita & kegiatan"
               title={<span id="berita">Cerita dari lapangan</span>}
               action={<ButtonLink href="/berita" variant="light">Arsip berita</ButtonLink>}
             />
@@ -487,8 +477,7 @@ export default async function HomePage() {
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(40rem_25rem_at_50%_-10%,rgba(242,167,27,0.3),transparent_60%)]"
           />
           <div className="relative">
-            <Eyebrow tone="light">Mulai hari ini</Eyebrow>
-            <h2 className="mx-auto mt-6 max-w-3xl font-display text-[2.4rem] leading-[1.05] tracking-[-0.02em] md:text-[3.75rem]">
+            <h2 className="mx-auto max-w-3xl font-display text-[2.4rem] leading-[1.05] tracking-[-0.02em] md:text-[3.75rem]">
               Siap melangkah ke <span className="italic text-flame-300">karier global?</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-white/75 md:text-lg">

@@ -7,6 +7,7 @@ import { createSession, requireAdmin, requireUser } from "@/lib/auth/session";
 import { db } from "@/lib/db";
 import { sessions, users } from "@/lib/db/schema";
 import { num, str, type ActionState } from "@/lib/data/admin";
+import { logSecurityEvent } from "@/lib/security";
 
 const MIN_PASSWORD = 10;
 
@@ -46,10 +47,23 @@ export async function updateAccount(_prev: ActionState, formData: FormData): Pro
     await db.update(users).set({ name, passwordHash: await hashPassword(next) }).where(eq(users.id, me.id));
     // Sign out other devices after a password change.
     await db.delete(sessions).where(eq(sessions.userId, me.id));
-    await createSession(me.id);
+    await createSession(me.id, true);
+    await logSecurityEvent("password_changed", { email: me.email, userId: me.id });
   } else {
     await db.update(users).set({ name }).where(eq(users.id, me.id));
   }
   refresh();
   return { ok: true, message: next ? "Profil dan kata sandi diperbarui." : "Profil diperbarui." };
+}
+
+/** Signs out one session (any user for admins, own sessions for editors). */
+export async function revokeSession(formData: FormData) {
+  const me = await requireUser();
+  const id = str(formData, "session");
+  if (!id) return;
+  const [row] = await db.select({ userId: sessions.userId }).from(sessions).where(eq(sessions.id, id)).limit(1);
+  if (!row || (me.role !== "admin" && row.userId !== me.id)) return;
+  await db.delete(sessions).where(eq(sessions.id, id));
+  await logSecurityEvent("session_revoked", { email: me.email, userId: me.id, detail: `sesi milik pengguna #${row.userId}` });
+  refresh();
 }

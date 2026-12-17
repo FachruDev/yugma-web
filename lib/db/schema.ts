@@ -48,15 +48,54 @@ export const sessions = pgTable(
   (t) => [index("sessions_user_idx").on(t.userId)],
 );
 
-export const loginAttempts = pgTable(
-  "login_attempts",
+export const SECURITY_EVENT_TYPES = [
+  "login_success",
+  "login_failed",
+  "login_blocked",
+  "logout",
+  "honeypot",
+  "rate_limited",
+  "upload_rejected",
+  "password_changed",
+  "session_revoked",
+] as const;
+
+/** Security log: login activity, bot traps, and rejected requests. Kept for 90 days. */
+export const securityEvents = pgTable(
+  "security_events",
   {
     id: serial("id").primaryKey(),
-    email: text("email").notNull(),
-    success: boolean("success").notNull(),
+    type: text("type", { enum: SECURITY_EVENT_TYPES }).notNull(),
+    email: text("email").notNull().default(""),
+    ip: text("ip").notNull().default(""),
+    userAgent: text("user_agent").notNull().default(""),
+    path: text("path").notNull().default(""),
+    detail: text("detail").notNull().default(""),
+    userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
-  (t) => [index("login_attempts_email_idx").on(t.email, t.createdAt)],
+  (t) => [
+    index("security_events_type_created_idx").on(t.type, t.createdAt),
+    index("security_events_ip_created_idx").on(t.ip, t.createdAt),
+    index("security_events_email_created_idx").on(t.email, t.createdAt),
+  ],
+);
+
+/* ───────────────────────── Analytics ───────────────────────── */
+
+/** One row per page view. Visitors are a salted daily hash, never a raw IP. */
+export const pageViews = pgTable(
+  "page_views",
+  {
+    id: serial("id").primaryKey(),
+    path: text("path").notNull(),
+    referrer: text("referrer").notNull().default(""),
+    visitor: text("visitor").notNull(),
+    device: text("device", { enum: ["mobile", "tablet", "desktop"] }).notNull().default("desktop"),
+    country: text("country").notNull().default(""),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("page_views_created_idx").on(t.createdAt), index("page_views_path_created_idx").on(t.path, t.createdAt)],
 );
 
 /* ───────────────────────── Content ───────────────────────── */
@@ -180,6 +219,7 @@ export const messages = pgTable(
     phone: text("phone").notNull().default(""),
     topic: text("topic").notNull().default("umum"),
     body: text("body").notNull(),
+    ip: text("ip").notNull().default(""),
     isRead: boolean("is_read").notNull().default(false),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   },
@@ -215,3 +255,4 @@ export type GalleryItem = typeof galleryItems.$inferSelect;
 export type TeamMember = typeof teamMembers.$inferSelect;
 export type Partner = typeof partners.$inferSelect;
 export type Message = typeof messages.$inferSelect;
+export type SecurityEvent = typeof securityEvents.$inferSelect;

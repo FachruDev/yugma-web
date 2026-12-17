@@ -18,7 +18,6 @@ export type AnnouncementSettings = {
 };
 
 export type HeroSettings = {
-  eyebrow: string;
   title: string;
   highlight: string;
   description: string;
@@ -55,7 +54,6 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     href: "/lowongan",
   },
   hero: {
-    eyebrow: "Education · Training · Global Opportunity",
     title: "Membuka jalan aman menuju",
     highlight: "karier global",
     description:
