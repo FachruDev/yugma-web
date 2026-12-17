@@ -1,12 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   experimental: {
     agentFeedback: true,
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      // Neon Object Storage public bucket (branch endpoint)
+      { protocol: "https", hostname: "**.aws.neon.tech", pathname: "/store-pub/**" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
